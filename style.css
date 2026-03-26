@@ -1,0 +1,2586 @@
+/* style.css - Feuille de style complète pour le Carnet d'Entretien */
+
+/* Reset et variables globales */
+:root {
+    --primary-color: #3498db;
+    --primary-dark: #2980b9;
+    --secondary-color: #2c3e50;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --info-color: #1abc9c;
+    --light-color: #ecf0f1;
+    --dark-color: #2c3e50;
+    --border-radius: 5px;
+    --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --text-color: #333;
+    --light-text: #7f8c8d;
+    --border-color: #ddd;
+    --input-focus: rgba(52, 152, 219, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #f5f7fa;
+    min-height: 100vh;
+}
+
+/* Conteneurs */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Typographie */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--dark-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+}
+
+h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* Liens */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+    text-align: center;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+}
+
+.btn-success:hover {
+    background-color: #27ae60;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+}
+
+.btn-warning:hover {
+    background-color: #d35400;
+}
+
+.btn-info {
+    background-color: var(--info-color);
+}
+
+.btn-info:hover {
+    background-color: #16a085;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+/* Formulaires */
+form {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+input[type="url"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    background-color: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--input-focus);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237f8c8d'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 1em;
+    padding-right: 30px;
+}
+
+/* Messages d'erreur et de succès */
+.success {
+    color: #27ae60;
+    background-color: rgba(46, 204, 113, 0.1);
+    padding: 12px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    margin-bottom: 20px;
+    border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+.error {
+    color: #c0392b;
+    background-color: rgba(231, 76, 60, 0.1);
+    padding: 12px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    margin-bottom: 20px;
+    border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+/* Header et navigation */
+.header {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: var(--border-radius);
+    transition: background-color var(--transition);
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Onglets */
+.vehicules-tabs, .type-filter {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) #f1f1f1;
+    gap: 5px;
+}
+
+.vehicules-tabs::-webkit-scrollbar,
+.type-filter::-webkit-scrollbar {
+    height: 6px;
+}
+
+.vehicules-tabs::-webkit-scrollbar-thumb,
+.type-filter::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 3px;
+}
+
+.vehicules-tabs::-webkit-scrollbar-track,
+.type-filter::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+}
+
+.tab-button, .type-filter button {
+    padding: 12px 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--light-text);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+    min-width: 120px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.tab-button:hover, .type-filter button:hover {
+    color: var(--primary-color);
+}
+
+.tab-button.active, .type-filter button.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    font-weight: 600;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Cartes */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.vehicule-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.vehicule-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.vehicule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.vehicule-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.adresse-card {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+}
+
+.adresse-card:hover {
+    transform: translateY(-2px);
+}
+
+.adresse-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.adresse-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Sections */
+.section {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: var(--border-radius);
+    border-left: 3px solid;
+}
+
+.assurance-section {
+    border-left-color: var(--primary-color);
+}
+
+.controle-technique-section {
+    border-left-color: var(--warning-color);
+}
+
+.depenses-section {
+    border-left-color: var(--success-color);
+}
+
+.section-title {
+    color: inherit;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+/* Badges */
+.type-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+.type-garage {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.type-assureur {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.type-autre {
+    background-color: var(--light-text);
+    color: white;
+}
+
+.stat-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    background-color: #f0f8ff;
+    color: #006064;
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+.entretiens-table {
+    margin-top: 20px;
+}
+
+.notes-cell {
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.entretien-details {
+    display: none;
+    padding: 15px;
+    background-color: rgba(52, 152, 219, 0.05);
+    border-left: 3px solid var(--primary-color);
+    margin-top: 0;
+}
+
+.entretien-details.active {
+    display: block;
+}
+
+.show-notes, .hide-notes {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    padding: 0;
+    margin-left: 5px;
+}
+
+.show-notes:hover, .hide-notes:hover {
+    color: var(--primary-dark);
+}
+
+/* Détails des véhicules */
+.vehicule-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-item {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px;
+    background-color: #f8f9fa;
+    border-radius: var(--border-radius);
+}
+
+.detail-label {
+    font-weight: 600;
+    margin-right: 10px;
+    min-width: 150px;
+    color: var(--dark-color);
+}
+
+.detail-value {
+    color: var(--text-color);
+}
+
+/* Garanties */
+.garantie-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    background-color: #f9f9f9;
+}
+
+.garantie-checkbox {
+    margin-right: 15px;
+}
+
+.garantie-details {
+    flex: 1;
+}
+
+.franchise-plafond {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.franchise-plafond input {
+    width: 100px;
+}
+
+.garantie-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    background-color: #e0f7fa;
+    color: #006064;
+}
+
+/* Résumé des entretiens */
+.entretien-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: var(--border-radius);
+    flex-wrap: wrap;
+}
+
+.entretien-stats {
+    text-align: center;
+    padding: 10px;
+    min-width: 150px;
+}
+
+.entretien-stats h3 {
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+/* Contrats d'assurance */
+.contrat-existant {
+    background-color: #fff3cd;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+}
+
+/* Messages d'information */
+.utilisation-info {
+    background-color: #fff3cd;
+    padding: 10px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+}
+
+.no-adresses, .no-garanties, .no-entretiens {
+    text-align: center;
+    padding: 30px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+/* Formulaires spécifiques */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .container {
+        padding: 15px;
+    }
+
+    .vehicule-details {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .vehicules-tabs, .type-filter {
+        flex-wrap: wrap;
+    }
+
+    .tab-button, .type-filter button {
+        min-width: 100px;
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .entretien-summary {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .vehicule-card, .adresse-card {
+        padding: 15px;
+    }
+
+    .vehicule-header, .adresse-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .vehicule-actions, .adresse-actions {
+        margin-top: 10px;
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .detail-item {
+        flex-direction: column;
+    }
+
+    .detail-label {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .type-filter {
+        flex-direction: column;
+    }
+
+    .type-filter button {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    th, td {
+        padding: 8px 10px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .vehicule-details {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Styles spécifiques pour les garanties */
+.garantie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.garantie-box {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: var(--border-radius);
+    border-left: 3px solid var(--primary-color);
+}
+
+.garantie-box h4 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+/* Styles pour les contrats d'assurance */
+.contrat-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.garanties-list {
+    margin-top: 20px;
+}
+
+.garantie-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: var(--border-radius);
+}
+
+.garantie-checkbox {
+    margin-right: 15px;
+}
+
+.garantie-info {
+    flex: 1;
+}
+
+.franchise-input {
+    width: 100px;
+    margin-right: 10px;
+}
+
+/* Styles pour les pages de gestion */
+.management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Styles pour les alertes */
+.expiration-warning {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+.controle-warning {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+/* Styles pour les onglets de véhicule */
+.vehicule-tabs-container {
+    margin-bottom: 20px;
+}
+
+/* Styles pour les formulaires de contrat */
+.contrat-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.contrat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Styles pour les pages de gestion des types de garanties */
+.garantie-management {
+    margin-top: 30px;
+}
+
+.garantie-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.garantie-table th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.garantie-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Styles pour les pages de gestion des adresses */
+.adresse-management {
+    margin-top: 30px;
+}
+
+.adresse-filter {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Styles pour les pages de gestion des entretiens */
+.entretien-management {
+    margin-top: 30px;
+}
+
+.entretien-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* Styles pour les pages de gestion des véhicules */
+.vehicule-management {
+    margin-top: 30px;
+}
+
+.vehicule-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* Styles pour les badges d'état */
+.status-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-active {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.status-expired {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.status-pending {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+/* Styles pour les cartes de résumé */
+.summary-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.summary-card h3 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: var(--border-radius);
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--light-text);
+}
+
+/* Styles pour les formulaires de recherche */
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+/* Styles pour les paginations */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 30px;
+}
+
+.pagination a, .pagination span {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.pagination a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.pagination .active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Styles pour les modales */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: var(--dark-color);
+}
+
+/* Styles pour les notifications */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+    max-width: 350px;
+}
+
+.notification-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.notification-error {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.notification-info {
+    background-color: var(--info-color);
+    color: white;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Styles pour les tooltips */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Styles pour les onglets verticaux */
+.vertical-tabs {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.tabs-list {
+    min-width: 200px;
+}
+
+.tab-vertical {
+    display: block;
+    padding: 12px 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--light-text);
+    white-space: nowrap;
+    border-left: 3px solid transparent;
+    transition: var(--transition);
+    text-align: left;
+    width: 100%;
+}
+
+.tab-vertical:hover {
+    color: var(--primary-color);
+}
+
+.tab-vertical.active {
+    color: var(--primary-color);
+    border-left: 3px solid var(--primary-color);
+    font-weight: 600;
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.tab-content-vertical {
+    display: none;
+    flex: 1;
+    padding: 20px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.tab-content-vertical.active {
+    display: block;
+}
+
+/* Styles pour les cartes de véhicule */
+.vehicule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.vehicule-card {
+    transition: var(--transition);
+}
+
+.vehicule-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Styles pour les cartes d'adresse */
+.adresse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Styles pour les cartes de garantie */
+.garantie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Styles pour les cartes d'entretien */
+.entretien-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Styles pour les cartes de contrat */
+.contrat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Styles pour les progress bars */
+.progress-container {
+    width: 100%;
+    background-color: #ecf0f1;
+    border-radius: var(--border-radius);
+    margin: 10px 0;
+}
+
+.progress-bar {
+    height: 10px;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* Styles pour les badges */
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.badge-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.badge-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.badge-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.badge-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.badge-warning {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.badge-info {
+    background-color: var(--info-color);
+    color: white;
+}
+
+/* Styles pour les alertes */
+.alert {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background-color: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    color: var(--success-color);
+}
+
+.alert-error {
+    background-color: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+.alert-info {
+    background-color: rgba(26, 188, 156, 0.1);
+    border: 1px solid rgba(26, 188, 156, 0.2);
+    color: var(--info-color);
+}
+
+.alert-warning {
+    background-color: rgba(243, 156, 18, 0.1);
+    border: 1px solid rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+/* Styles pour les listes */
+.list-group {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.list-group-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+.list-group-item:hover {
+    background-color: #f5f5f5;
+}
+
+/* Styles pour les accordéons */
+.accordion {
+    margin-bottom: 20px;
+}
+
+.accordion-item {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 5px;
+}
+
+.accordion-header {
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color var(--transition);
+}
+
+.accordion-header:hover {
+    background-color: #f5f5f5;
+}
+
+.accordion-content {
+    padding: 0 15px 15px;
+    display: none;
+}
+
+.accordion-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Styles pour les cartes */
+.card-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.card-body {
+    padding: 0 15px 15px;
+}
+
+.card-footer {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    margin-top: 15px;
+}
+
+/* Styles pour les formulaires avancés */
+.form-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.form-group-flex {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Styles pour les champs de formulaire groupés */
+.input-group {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group-prepend, .input-group-append {
+    display: flex;
+}
+
+.input-group-text {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    margin-bottom: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #495057;
+    text-align: center;
+    white-space: nowrap;
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.input-group-text:first-child {
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.input-group-text:last-child {
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+
+/* Styles pour les champs de formulaire avec icônes */
+.input-icon {
+    position: relative;
+}
+
+.input-icon i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+
+.input-icon input {
+    padding-left: 35px;
+}
+
+/* Styles pour les champs de date */
+.date-input {
+    position: relative;
+}
+
+.date-input i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    pointer-events: none;
+}
+
+/* Styles pour les champs de fichier */
+.file-input {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.file-input input[type="file"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.file-input-label {
+    display: block;
+    padding: 10px 15px;
+    background-color: #f8f9fa;
+    border: 1px dashed #ddd;
+    border-radius: var(--border-radius);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.file-input-label:hover {
+    background-color: #f0f0f0;
+    border-color: var(--primary-color);
+}
+
+/* Styles pour les champs de couleur */
+.color-input {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid #ddd;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+}
+
+/* Styles pour les champs de recherche */
+.search-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+
+/* Styles pour les paginations avancées */
+.pagination-advanced {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.pagination-advanced a, .pagination-advanced span {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.pagination-advanced a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.pagination-advanced .active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.pagination-info {
+    margin-left: 15px;
+    color: var(--light-text);
+}
+
+/* Styles pour les filtres */
+.filter-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+/* Styles pour les cartes de statistiques */
+.stats-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+}
+
+.stat-card h4 {
+    margin-bottom: 10px;
+    color: var(--light-text);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-card .value {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.stat-card .unit {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+/* Styles pour les graphiques */
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin: 20px 0;
+}
+
+/* Styles pour les calendriers */
+.calendar-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    padding: 10px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.calendar-day:hover {
+    background-color: #f5f5f5;
+}
+
+.calendar-day.today {
+    background-color: rgba(52, 152, 219, 0.1);
+    font-weight: 600;
+}
+
+.calendar-day.selected {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.calendar-day.other-month {
+    color: #ccc;
+}
+
+.calendar-day.has-events {
+    position: relative;
+}
+
+.calendar-day.has-events::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+}
+
+/* Styles pour les timelines */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    list-style: none;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #eee;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+}
+
+.timeline-content {
+    padding: 10px 15px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.timeline-date {
+    font-size: 0.8rem;
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+/* Styles pour les cartes de profil */
+.profile-card {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: block;
+    object-fit: cover;
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.profile-email {
+    color: var(--light-text);
+    margin-bottom: 15px;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-stat {
+    text-align: center;
+}
+
+.profile-stat-value {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.profile-stat-label {
+    font-size: 0.9rem;
+    color: var(--light-text);
+}
+
+/* Styles pour les cartes de notification */
+.notification-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    transition: var(--transition);
+    background: white;
+    box-shadow: var(--box-shadow);
+}
+
+.notification-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.notification-icon {
+    margin-right: 15px;
+    font-size: 1.5rem;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-time {
+    color: var(--light-text);
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+/* Styles pour les cartes de tâche */
+.task-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.task-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.task-checkbox {
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-actions {
+    margin-left: 10px;
+    display: flex;
+    gap: 5px;
+}
+
+/* Styles pour les cartes de projet */
+.project-card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.project-title {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.project-description {
+    color: var(--light-text);
+    margin-bottom: 15px;
+}
+
+.project-progress {
+    margin-bottom: 15px;
+}
+
+.project-members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.member-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+/* Styles pour les cartes de document */
+.document-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.document-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.document-icon {
+    margin-right: 15px;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.document-info {
+    flex: 1;
+}
+
+.document-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.document-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--light-text);
+}
+
+.document-actions {
+    margin-left: 10px;
+    display: flex;
+    gap: 5px;
+}
+
+/* Styles pour les cartes de message */
+.message-card {
+    display: flex;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    max-width: 80%;
+}
+
+.message-sent {
+    margin-left: auto;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.message-received {
+    background-color: #f1f1f1;
+}
+
+.message-content {
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    word-wrap: break-word;
+}
+
+.message-time {
+    font-size: 0.7rem;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.message-sent .message-time {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.message-received .message-time {
+    color: var(--light-text);
+}
+
+/* Styles pour les cartes de commentaire */
+.comment-card {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: var(--box-shadow);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.comment-author {
+    font-weight: 600;
+}
+
+.comment-time {
+    color: var(--light-text);
+    font-size: 0.8rem;
+}
+
+.comment-content {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Styles pour les cartes de note */
+.note-card {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.note-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.note-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.note-content {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--light-text);
+}
+
+/* Styles pour les cartes de rappel */
+.reminder-card {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    border-left: 4px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.reminder-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.reminder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.reminder-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.reminder-date {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.reminder-content {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.reminder-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Styles pour les cartes d'événement */
+.event-card {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.event-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.event-date {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.event-location {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.event-location i {
+    margin-right: 5px;
+    color: var(--light-text);
+}
+
+.event-description {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.event-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Styles pour les cartes de paiement */
+.payment-card {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.payment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.payment-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.payment-amount {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.payment-date {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.payment-method i {
+    margin-right: 5px;
+    color: var(--light-text);
+}
+
+.payment-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.payment-pending {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.payment-paid {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.payment-failed {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.payment-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Styles pour les cartes de transaction */
+.transaction-card {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.transaction-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.transaction-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.transaction-amount {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.transaction-positive {
+    color: var(--success-color);
+}
+
+.transaction-negative {
+    color: var(--danger-color);
+}
+
+.transaction-date {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.transaction-category {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.transaction-category i {
+    margin-right: 5px;
+    color: var(--light-text);
+}
+
+.transaction-description {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.transaction-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Styles pour les cartes de budget */
+.budget-card {
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.budget-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.budget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.budget-title {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.budget-period {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.budget-amount {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.budget-progress {
+    margin: 15px 0;
+}
+
+.budget-progress-bar {
+    height: 8px;
+    border-radius: var(--border-radius);
+    background-color: #ecf0f1;
+    overflow: hidden;
+}
+
+.budget-progress-fill {
+    height: 100%;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.budget-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.budget-detail {
+    text-align: center;
+}
+
+.budget-detail-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.budget-detail-label {
+    font-size: 0.9rem;
+    color: var(--light-text);
+}
+
+.budget-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Styles pour les cartes de catégorie */
+.category-card {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    border-left: 4px solid var(--primary-color);
+}
+
+.category-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.category-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.category-amount {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.category-percentage {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.category-progress {
+    margin: 10px 0;
+    height: 6px;
+    border-radius: var(--border-radius);
+    background-color: #ecf0f1;
+    overflow: hidden;
+}
+
+.category-progress-fill {
+    height: 100%;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Styles pour les cartes de rapport */
+.report-card {
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    background: white;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.report-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.report-title {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.report-period {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.report-chart {
+    height: 200px;
+    margin: 20px 0;
+}
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.report-stat {
+    text-align: center;
+}
+
+.report-stat-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.report-stat-label {
+    font-size: 0.9rem;
+    color: var(--light-text);
+}
+
+.report-actions {
+    display: flex;
+    gap: 10px;
+}
