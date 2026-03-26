@@ -65,10 +65,11 @@ Une application web complète pour gérer l'historique d'entretien, les contrôl
 
 ### Étapes d'installation
 1. **Télécharger les fichiers** du projet
-2. **Créer la base de données** avec le script SQL fourni
-3. **Configurer** le fichier `config.php` avec vos identifiants de base de données
-4. **Placer les fichiers** sur votre serveur web
-5. **Accéder à l'application** via votre navigateur
+2. **Télécharger les fichiers** du projet fpdf dans le répertoire lib/fpdf (https://www.fpdf.org/)
+3. **Créer la base de données** avec le script SQL fourni
+4. **Configurer** le fichier `config.php` avec vos identifiants de base de données
+5. **Placer les fichiers** sur votre serveur web
+6. **Accéder à l'application** via votre navigateur
 
 ## 📋 Base de données
 
